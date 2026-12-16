@@ -59,21 +59,21 @@ export const contactEmail =
     ? envContactEmail
     : defaultContactEmail;
 
-export const contactPhone = "+1 775-248-8317";
-export const contactPhoneHref = "tel:+17752488317";
+export const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || "";
+export const contactPhoneHref = contactPhone ? "tel:" + contactPhone.replace(/[^+\d]/g, "") : "";
 
 export const subjectTracks = [
   {
     slug: "math-tutoring",
-    navTitle: "Math",
-    title: "Online Math Tutoring",
+    navTitle: "Maths",
+    title: "Online Maths Tutoring",
     icon: Calculator,
     accent: "green",
-    level: "Elementary through high school",
-    hero: "Math support that makes each step easier to follow.",
+    level: "KS1 to GCSE and A-level",
+    hero: "Maths support that makes each step easier to follow.",
     copy:
       "A patient tutor helps the student find the missing step, practice the method, and explain their reasoning with confidence.",
-    summary: "Concept gaps, homework strategy, problem solving, and test preparation.",
+    summary: "Concept gaps, homework strategy, problem solving, and exam preparation.",
     challenges: [
       "The student understands examples but gets stuck working alone.",
       "Fractions, algebra, or word problems have created a persistent gap.",
@@ -85,7 +85,7 @@ export const subjectTracks = [
       "Pre-algebra and algebra",
       "Geometry and measurement",
       "Functions, graphs, and data",
-      "Word problems and test preparation"
+      "Word problems and exam preparation"
     ],
     session: [
       "Review the exact concept or assignment causing difficulty",
@@ -97,7 +97,7 @@ export const subjectTracks = [
     faq: [
       ["Can tutoring follow the student's school curriculum?", "Yes. Families can share the course, current unit, and examples of the skills being taught so the tutor can align support appropriately."],
       ["Does the tutor complete homework for the student?", "No. The tutor can clarify instructions and guide representative problems while helping the student do their own work."],
-      ["Can sessions focus on test preparation?", "Yes. The tutor can identify priority topics, practice question types, and help the student build a manageable review plan."]
+      ["Can sessions focus on exam preparation?", "Yes. The tutor can identify priority topics, practice question types, and help the student build a manageable review plan."]
     ]
   },
   {
@@ -106,8 +106,8 @@ export const subjectTracks = [
     title: "Online Science & STEM Tutoring",
     icon: Beaker,
     accent: "sky",
-    level: "Middle school through college preparation",
-    hero: "Science tutoring built around understanding, not memorizing.",
+    level: "KS2, KS3, GCSE and A-level",
+    hero: "Science tutoring built around understanding, not memorising.",
     copy:
       "Students connect vocabulary, diagrams, evidence, and real examples so scientific ideas become easier to explain and apply.",
     summary: "Biology, chemistry and physics foundations, scientific reasoning, and data interpretation.",
@@ -143,7 +143,7 @@ export const subjectTracks = [
     title: "Online Coding & Data-Skills Tutoring",
     icon: Code2,
     accent: "coral",
-    level: "Teens, college students, and adult learners",
+    level: "Secondary, university and adult learners",
     hero: "Build coding and data skills through practical projects.",
     copy:
       "Learners write code, inspect real data, and build small projects with guidance that connects each technical idea to something useful.",
@@ -180,18 +180,18 @@ export const subjectTracks = [
     title: "Online Study-Skills Coaching",
     icon: BookOpenCheck,
     accent: "amber",
-    level: "Elementary through college preparation",
+    level: "Primary to A-level",
     hero: "Study routines that make schoolwork feel more manageable.",
     copy:
       "Students practice planning, note-taking, review, and self-checking strategies around the schoolwork they already need to complete.",
-    summary: "Organization, note-taking, test preparation, and independent learning routines.",
+    summary: "Organisation, note-taking, exam preparation, and independent learning routines.",
     challenges: [
       "Assignments are missed or started too late.",
       "Notes do not make sense when it is time to review.",
       "The student studies for a long time without a clear strategy."
     ],
     topics: [
-      "Weekly planning and prioritization",
+      "Weekly planning and prioritisation",
       "Homework routines",
       "Useful note-taking",
       "Test preparation",
@@ -204,19 +204,19 @@ export const subjectTracks = [
       "Practice it using current schoolwork",
       "Set a small plan the student can repeat independently"
     ],
-    benefits: ["More organized schoolwork", "Better preparation habits", "Greater ownership of learning"],
+    benefits: ["More organised schoolwork", "Better preparation habits", "Greater ownership of learning"],
     faq: [
-      ["Is this subject tutoring?", "Study-skills coaching focuses on how a student plans, takes notes, prepares, and learns. It can complement subject tutoring but does not replace specialized academic support."],
+      ["Is this subject tutoring?", "Study-skills coaching focuses on how a student plans, takes notes, prepares, and learns. It can complement subject tutoring but does not replace specialised academic support."],
       ["Can parents discuss learning goals first?", "Yes. The Free Demo Class is a good place to share current routines and decide which skill should be addressed first."],
-      ["Will one session fix organization problems?", "Usually not. The goal is to introduce a realistic routine, practice it, and adjust it over time when ongoing support is useful."]
+      ["Will one session fix organisation problems?", "Usually not. The goal is to introduce a realistic routine, practice it, and adjust it over time when ongoing support is useful."]
     ]
   }
 ] as const;
 
 export const generalFaqs = [
   ["Is the Free Demo Class really free?", "Yes. The Free Demo Class does not require payment or a commitment to continue."],
-  ["Which ages and levels do you support?", "Support ranges from elementary school through college preparation depending on the subject. Coding and data mentoring may also suit college students and adults."],
-  ["Which subjects are available?", "NovaSprout currently focuses on math, science and STEM, coding and data skills, and study-skills coaching."],
+  ["Which ages and levels do you support?", "Support ranges from primary school through GCSE and A-level depending on the subject. Coding and data mentoring may also suit university students and adults."],
+  ["Which subjects are available?", "NovaSprout currently focuses on maths, science and STEM, coding and data skills, and study-skills coaching."],
   ["How are tutors selected?", "Tutors submit their subjects, levels, experience, availability, and approach. NovaSprout reviews applications before considering a tutor for a student request."],
   ["How does matching work?", "We review the subject, level, goals, learning needs, personality fit, availability, and time zone, then recommend a suitable available tutor."],
   ["What if the first tutor is not the right fit?", "Contact us within 24 hours of the first paid session. Under the fit guarantee, we will offer a refund for that session or a replacement session."],

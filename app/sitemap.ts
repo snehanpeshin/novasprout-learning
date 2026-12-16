@@ -17,7 +17,8 @@ const routes = [
   "/human-tutoring",
   "/privacy",
   "/terms",
-  "/refund-policy"
+  "/refund-policy",
+  "/safeguarding"
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

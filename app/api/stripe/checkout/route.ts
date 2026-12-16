@@ -9,6 +9,7 @@ export const runtime = "nodejs";
 const allowedProductKeys = new Set<CheckoutProductKey>(["tutoring_session", "monthly_subscription", "ai_lesson", "ai_subscription"]);
 
 export async function POST(request: Request) {
+  if (!["test", "live"].includes(process.env.STRIPE_UK_PAYMENT_MODE || "")) return NextResponse.json({ error: "UK checkout is temporarily unavailable" }, { status: 503 });
   try {
     const { productKey } = (await request.json()) as { productKey?: CheckoutProductKey };
 

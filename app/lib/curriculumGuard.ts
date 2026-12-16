@@ -38,7 +38,7 @@ const safetyRules: Array<{ error: string; patterns: RegExp[] }> = [
     ]
   },
   {
-    error: "I'm sorry you're dealing with this. NovaSprout cannot help with self-harm instructions. Please tell a trusted adult now; if there is immediate danger, contact local emergency services or call/text 988 in the U.S. or Canada.",
+    error: "I'm sorry you're dealing with this. NovaSprout cannot help with self-harm instructions. Please tell a trusted adult now; if there is immediate danger, contact local emergency services immediately.",
     patterns: [/\b(?:suicide method|how to die|kill myself|self[- ]harm instructions)\b/i]
   },
   {

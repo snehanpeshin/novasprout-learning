@@ -183,7 +183,9 @@ const minimumBuildStageMs = {
   visuals: 4500
 };
 
+import { UK_LEVELS } from "../lib/uk-market";
 const grades = [
+  ...UK_LEVELS,
   "Pre-K / Kindergarten",
   "Grades 1-2",
   "Grades 3-5",
@@ -242,7 +244,7 @@ const topicSuggestionsBySubject: Record<string, string[]> = {
   Mathematics: ["Number and operations", "Algebraic reasoning", "Functions", "Geometry", "Measurement", "Statistics and probability", "Mathematical modeling", "Calculus foundations"],
   Science: ["Physical science", "Life science", "Earth and space science", "Engineering design", "Environmental science", "Anatomy and health", "Chemistry", "Physics"],
   English: ["Foundational reading", "Literature", "Informational text", "Writing", "Speaking and listening", "Grammar and language", "Media literacy", "Research"],
-  "Social Studies": ["Civics", "Economics", "Geography", "U.S. history", "World history", "Culture and society", "Source analysis", "Current events"],
+  "Social Studies": ["Civics", "Economics", "Geography", "British history", "U.S. history", "World history", "Culture and society", "Source analysis", "Current events"],
   "Computer Science": ["Algorithms", "Programming", "Data and analysis", "Computing systems", "Networks", "Cybersecurity", "AI and emerging technology", "Impacts and ethics"],
   "Test Preparation": ["Timed practice", "Reading questions", "Math review", "Science review", "Essay planning", "Test strategy"],
   "Other / Interdisciplinary": ["Psychology", "Business", "Accounting", "Health", "World languages", "Art and design", "Music", "Study skills"]
@@ -1584,7 +1586,7 @@ export default function AILessonGenerator() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [accessExpanded, setAccessExpanded] = useState(false);
   const accessPanel = useRef<HTMLDetailsElement>(null);
-  const [grade, setGrade] = useState("Grades 6-8");
+  const [grade, setGrade] = useState("KS3 (Years 7-9)");
   const [subject, setSubject] = useState("Other / Interdisciplinary");
   const [topic, setTopic] = useState("");
   const [level, setLevel] = useState("Teach at my grade level");

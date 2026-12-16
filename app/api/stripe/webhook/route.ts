@@ -6,6 +6,7 @@ export const runtime = "nodejs";
 
 type StripeEvent = {
   created: number;
+  livemode?: boolean;
   data: {
     object: StripeCheckoutSession | StripeSubscription;
   };
@@ -63,13 +64,16 @@ export async function POST(request: Request) {
   let event: StripeEvent;
   try { event = JSON.parse(payload) as StripeEvent; } catch { return NextResponse.json({ error: "Invalid event." }, { status: 400 }); }
 
+  const mode = process.env.STRIPE_UK_PAYMENT_MODE;
+  if (!["test","live"].includes(mode || "") || event.livemode !== (mode === "live")) return NextResponse.json({ error: "Stripe mode mismatch" }, { status: 400 });
   try {
     if (["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(event.type)) {
       const session = event.data.object as StripeCheckoutSession;
+      if (session.currency !== "gbp") return NextResponse.json({ error: "Unexpected currency" }, {status: 400});
       if (session.payment_status !== "paid") return NextResponse.json({ received: true });
       await savePayment({
         amount: (session.amount_total ?? 0) / 100,
-        currency: session.currency ?? "usd",
+        currency: session.currency,
         customer_email: session.customer_details?.email ?? null,
         customer_name: session.customer_details?.name ?? null,
         dba_name: session.metadata?.dba_name ?? "NovaSprout Learning",

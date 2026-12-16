@@ -28,7 +28,7 @@ export default function ContactPage() {
           <div className="ns-direct-contact">
             <a href={intakeFormUrl} target="_blank" rel="noreferrer"><ClipboardList aria-hidden="true" /><span><strong>Intake</strong>Complete the Google form</span></a>
             <a href={`mailto:${contactEmail}`}><Mail aria-hidden="true" /><span><strong>Email</strong>{contactEmail}</span></a>
-            <a href={contactPhoneHref}><Phone aria-hidden="true" /><span><strong>Phone</strong>{contactPhone}</span></a>
+            {contactPhone && (<a href={contactPhoneHref}><Phone aria-hidden="true" /><span><strong>Phone</strong>{contactPhone}</span></a>)}
           </div>
         </div>
         <ContactForm />

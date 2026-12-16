@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/become-a-tutor" }
 };
 
-const applicationBody = `Name:\nEmail:\nSubjects and levels:\nAvailability and time zone:\nRelevant experience or qualifications:\nTeaching approach:\nResume, LinkedIn, or profile link:\n`;
+const applicationBody = `Name:\nEmail:\nSubjects and levels:\nAvailability and time zone:\nRelevant experience or qualifications:\nTeaching approach:\nCV, LinkedIn, or profile link:\n`;
 
 export default function BecomeATutorPage() {
   const applicationHref = `mailto:${contactEmail}?subject=${encodeURIComponent("NovaSprout tutor application")}&body=${encodeURIComponent(applicationBody)}`;
@@ -30,8 +30,8 @@ export default function BecomeATutorPage() {
       <section className="ns-section ns-process">
         <div className="ns-section-heading"><p className="ns-eyebrow">Application process</p><h2>A reviewed, match-based network.</h2></div>
         <ol className="ns-steps">
-          <li><span><ClipboardCheck /></span><div><h3>Share your background</h3><p>Include subjects, levels, experience, qualifications, availability, time zone, and a resume or profile link.</p></div></li>
-          <li><span><SearchCheck /></span><div><h3>NovaSprout reviews fit</h3><p>We consider subject knowledge, communication, reliability, and approach to student support.</p></div></li>
+          <li><span><ClipboardCheck /></span><div><h3>Share your background</h3><p>Include subjects, levels, experience, qualifications, availability, time zone, and a CV or profile link.</p></div></li>
+          <li><span><SearchCheck /></span><div><h3>NovaSprout reviews fit</h3><p>We consider subject knowledge, communication, reliability, references and safeguarding requirements. Tutors working with children must complete the appropriate checks before assignment.</p></div></li>
           <li><span><Users /></span><div><h3>Hear from us when a request aligns</h3><p>Approved tutors may be contacted when a student’s subject, level, needs, and schedule match. Work is not guaranteed.</p></div></li>
         </ol>
       </section>

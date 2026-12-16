@@ -1,7 +1,8 @@
+import { legalOperator, legalAddress } from "../lib/uk-market";
 import { ClipboardList, Facebook, Instagram, Mail, Phone } from "lucide-react";
 import { contactEmail, contactPhone, contactPhoneHref, intakeFormUrl, subjectTracks } from "../site-data";
 
-const appStoreUrl = "https://apps.apple.com/us/app/novasprout-ai-tutor/id6793519745";
+const appStoreUrl = "https://apps.apple.com/gb/app/novasprout-ai-tutor/id6793519745";
 
 export default function Footer() {
   return (
@@ -41,17 +42,18 @@ export default function Footer() {
           <a href="/privacy">Privacy Policy</a>
           <a href="/terms">Terms of Use</a>
           <a href="/refund-policy">Refund Policy</a>
+          <a href="/safeguarding">Safeguarding</a>
         </div>
         <div>
           <h2>Contact</h2>
           <a href={intakeFormUrl} target="_blank" rel="noreferrer"><ClipboardList aria-hidden="true" />Student intake form</a>
           <a href={`mailto:${contactEmail}`}><Mail aria-hidden="true" />{contactEmail}</a>
-          <a href={contactPhoneHref}><Phone aria-hidden="true" />{contactPhone}</a>
+          {contactPhone && (<a href={contactPhoneHref}><Phone aria-hidden="true" />{contactPhone}</a>)}
         </div>
       </div>
       <div className="ns-footer-bottom">
         <span>© {new Date().getFullYear()} NovaSprout Learning</span>
-        <span>A brand of Karigari Home LLC</span>
+        <span>Operated by {legalOperator}{legalAddress ? " · " + legalAddress : ""}</span>
       </div>
     </footer>
   );

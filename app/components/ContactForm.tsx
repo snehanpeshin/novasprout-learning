@@ -14,7 +14,7 @@ export default function ContactForm() {
   const [timezone, setTimezone] = useState("");
 
   useEffect(() => {
-    setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+    setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/London");
   }, []);
 
   async function submitRequest(event: FormEvent<HTMLFormElement>) {
@@ -113,8 +113,8 @@ export default function ContactForm() {
           <input name="email" type="email" autoComplete="email" maxLength={120} required />
         </label>
         <label>
-          Student grade or learning level
-          <input name="grade" placeholder="For example, Grade 7" maxLength={60} required />
+          Student year, key stage or qualification
+          <input name="grade" placeholder="For example, Year 9 / KS3 or GCSE (AQA)" maxLength={60} required />
         </label>
         <label>
           Subject
@@ -135,7 +135,7 @@ export default function ContactForm() {
           Time zone
           <input
             name="timezone"
-            placeholder="For example, Eastern Time"
+            placeholder="Europe/London (UK time)"
             maxLength={80}
             required
             value={timezone}

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, Clock3, CreditCard, Sparkles, UsersRound } from "lucide-react";
+import { webCheckoutEnabled } from "../lib/uk-market";
 import { bookingUrl } from "../site-data";
 const tutorSubjects = ["Math", "Science & STEM", "Coding & Data Skills", "Study Skills"] as const;
 const tutorPlans = ["demo", "single", "monthly"] as const;
@@ -12,8 +13,8 @@ type TutorMatchSummary = { id: string; status: TutorMatchStatus; subject: string
 
 const planCopy: Record<TutorPlan, { label: string; detail: string; productKey?: "tutoring_session" | "monthly_subscription" }> = {
   demo: { label: "Free tutor match and demo", detail: "Meet a recommended tutor before making any purchase." },
-  single: { label: "$20 single class", detail: "Choose one online class after your match is ready.", productKey: "tutoring_session" },
-  monthly: { label: "Monthly tutoring package", detail: "Continue with a recurring plan after your match is ready.", productKey: "monthly_subscription" }
+  single: { label: "£35 one-hour session", detail: "Choose one online class after your match is ready.", productKey: "tutoring_session" },
+  monthly: { label: "Monthly tutoring package", detail: "Request a tailored quote after your match is ready; online package payment is not yet available.", productKey: "monthly_subscription" }
 };
 
 const statusCopy: Record<TutorMatchSummary["status"], string> = {
@@ -100,7 +101,7 @@ export default function FamilyPortal() {
       <p className="ns-portal-next"><strong>Timing:</strong> {timingCopy[match.timing].label}</p>
       {match.nextStep ? <p className="ns-portal-next"><strong>Next step:</strong> {match.nextStep}</p> : null}
       {(match.status === "requested" || match.status === "reviewing") ? <div className="ns-portal-actions"><a className="ns-button ns-button-primary" href={bookingUrl} rel="noreferrer" target="_blank"><Clock3 />Choose a matching-call time</a><a className="ns-button ns-button-secondary" href="/ai-lesson-generator"><Sparkles />Start an AI lesson now</a></div> : null}
-      {match.status === "matched" && plan.productKey ? <button className="ns-button ns-button-primary" disabled={paying} onClick={() => checkout(match.requestedPlan)} type="button"><CreditCard />{paying ? "Opening checkout…" : `Pay for ${plan.label}`}</button> : null}
+      {match.status === "matched" && plan.productKey ? <button className="ns-button ns-button-primary" disabled={paying || !webCheckoutEnabled || match.requestedPlan === "monthly"} onClick={() => checkout(match.requestedPlan)} type="button"><CreditCard />{paying ? "Opening checkout…" : `Pay for ${plan.label}`}</button> : null}
       {error ? <p className="ns-form-error" role="alert">{error}</p> : null}
     </section>;
   }
@@ -110,7 +111,7 @@ export default function FamilyPortal() {
     <fieldset><legend>1. Choose a subject</legend><div className="ns-choice-grid">{tutorSubjects.map(subject => <label className="ns-choice" key={subject}><input defaultChecked={subject === "Math"} name="subject" type="radio" value={subject} /><span>{subject}</span></label>)}</div></fieldset>
     <fieldset><legend>2. Choose how you want to begin</legend><div className="ns-choice-grid ns-plan-grid">{tutorPlans.map(plan => <label className="ns-choice" key={plan}><input defaultChecked={plan === "demo"} name="plan" type="radio" value={plan} /><span><strong>{planCopy[plan].label}</strong><small>{planCopy[plan].detail}</small></span></label>)}</div></fieldset>
     <fieldset><legend>3. When does the student need help?</legend><div className="ns-choice-grid ns-timing-grid">{(Object.keys(timingCopy) as TutorTiming[]).map(timing => <label className="ns-choice" key={timing}><input defaultChecked={timing === "this_week"} name="timing" type="radio" value={timing} /><span><strong>{timingCopy[timing].label}</strong><small>{timingCopy[timing].detail}</small></span></label>)}</div></fieldset>
-    <fieldset className="ns-portal-details"><legend>4. Help us make the match</legend><label>Parent/guardian or adult student name<input autoComplete="name" maxLength={80} name="name" required /></label><label>Email<input autoComplete="email" maxLength={120} name="email" required type="email" /></label><label>Student level<input maxLength={60} name="studentLevel" placeholder="For example, Grade 7" required /></label><label>Time zone<input defaultValue={Intl.DateTimeFormat().resolvedOptions().timeZone || ""} maxLength={80} name="timezone" placeholder="For example, Eastern Time" required /></label><label>Learning goal or upcoming deadline<textarea maxLength={500} name="goal" placeholder="For example, algebra test on Friday or a confusing homework topic" required rows={3} /></label><label>Preferred days and times<input maxLength={120} name="availability" placeholder="For example, today after 5pm or Tuesday after 5pm" required /></label><input className="ns-honeypot" name="website" tabIndex={-1} autoComplete="off" /></fieldset>
+    <fieldset className="ns-portal-details"><legend>4. Help us make the match</legend><label>Parent/guardian or adult student name<input autoComplete="name" maxLength={80} name="name" required /></label><label>Email<input autoComplete="email" maxLength={120} name="email" required type="email" /></label><label>Student level<input maxLength={60} name="studentLevel" placeholder="For example, Year 9 / KS3 or GCSE (AQA)" required /></label><label>Time zone<input defaultValue={Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/London"} maxLength={80} name="timezone" placeholder="Europe/London (UK time)" required /></label><label>Learning goal or upcoming deadline<textarea maxLength={500} name="goal" placeholder="For example, algebra test on Friday or a confusing homework topic" required rows={3} /></label><label>Preferred days and times<input maxLength={120} name="availability" placeholder="For example, today after 5pm or Tuesday after 5pm" required /></label><input className="ns-honeypot" name="website" tabIndex={-1} autoComplete="off" /></fieldset>
     <p className="ns-form-note">For students under 18, a parent or guardian must submit the request. Please do not include payment, health, or highly sensitive educational information.</p>
     <button className="ns-button ns-button-primary" disabled={sending} type="submit"><UsersRound />{sending ? "Saving your plan…" : "Find my tutor match"}<ArrowRight /></button>
     <p className="ns-portal-ai-note"><Sparkles aria-hidden="true" />Need help before a tutor is confirmed? <a href="/ai-lesson-generator">Create a personalized AI lesson now</a>.</p>

@@ -12,10 +12,10 @@ export const metadata: Metadata = {
   applicationName: "NovaSprout Learning",
   category: "education",
   icons: { icon: "/novasprout-logo.png", apple: "/novasprout-logo.png" },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
   openGraph: {
     siteName: "NovaSprout Learning",
-    locale: "en_US",
+    locale: "en_GB",
     type: "website"
   },
   twitter: { card: "summary_large_image" }
@@ -27,9 +27,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <head>
-        <script
+        {process.env.NEXT_PUBLIC_ENABLE_MARKETING === "true" && <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -55,14 +55,14 @@ export default function RootLayout({
               gtag('config', 'AW-18335791503');
             `
           }}
-        />
+        />}
 
       </head>
       <body>
         {children}
-        <MarketingScripts />
+        {process.env.NEXT_PUBLIC_ENABLE_MARKETING === "true" && <MarketingScripts />}
         <AiTutorPromo />
-        <CookieConsent />
+        {process.env.NEXT_PUBLIC_ENABLE_MARKETING === "true" && <CookieConsent />}
       </body>
     </html>
   );

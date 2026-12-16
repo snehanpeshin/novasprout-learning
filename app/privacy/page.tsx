@@ -1,3 +1,4 @@
+import { legalOperator, legalAddress } from "../lib/uk-market";
 import { Mail, Phone } from "lucide-react";
 import Footer from "../components/Footer";
 import SiteHeader from "../components/SiteHeader";
@@ -6,7 +7,7 @@ import { contactEmail, contactPhone, contactPhoneHref } from "../site-data";
 export const metadata = {
   title: "Privacy Policy | NovaSprout Learning",
   description:
-    "Privacy policy for NovaSprout Learning, a brand of Karigari Home LLC.",
+    "Privacy information for NovaSprout Learning.",
   alternates: { canonical: "/privacy" }
 };
 
@@ -18,8 +19,7 @@ export default function PrivacyPolicy() {
         <p className="ns-eyebrow">Privacy Policy</p>
         <h1>How we protect student and parent information.</h1>
         <p>
-          Effective date: August 14, 2026. Updated November 18, 2026. NovaSprout Learning is a brand of Karigari
-          Home LLC. This Privacy Policy explains how NovaSprout Learning collects, uses,
+          NovaSprout Learning is operated by {legalOperator}{legalAddress ? ", " + legalAddress : ""}. This Privacy Policy explains how NovaSprout Learning collects, uses,
           and protects information when families use our website, forms, booking links,
           mobile app, AI learning tools, online tutoring resources, and related services.
         </p>
@@ -166,6 +166,8 @@ export default function PrivacyPolicy() {
         </article>
 
         <article>
+          <h2>UK privacy rights</h2>
+          <p>Where UK data protection law applies, you may also have rights to restriction, objection, data portability and withdrawal of consent. You can raise a concern with the <a href="https://ico.org.uk/">Information Commissioner’s Office</a>. Some service providers process data outside the UK; the applicable transfer safeguards, retention periods and controller details must be confirmed before UK launch.</p>
           <h2>Your Choices</h2>
           <p>
             You may contact us to request access, correction, or deletion of personal
@@ -178,17 +180,16 @@ export default function PrivacyPolicy() {
         <article>
           <h2>Contact Us</h2>
           <p>
-            For privacy questions or requests, contact NovaSprout Learning, a brand of
-            Karigari Home LLC, at:
+            For privacy questions or requests, contact NovaSprout Learning ({legalOperator}) at:
           </p>
           <a className="policy-email" href={`mailto:${contactEmail}`}>
             <Mail aria-hidden="true" size={18} />
             {contactEmail}
           </a>
-          <a className="policy-email" href={contactPhoneHref}>
+          {contactPhone && (<a className="policy-email" href={contactPhoneHref}>
             <Phone aria-hidden="true" size={18} />
             {contactPhone}
-          </a>
+          </a>)}
         </article>
 
         <article>

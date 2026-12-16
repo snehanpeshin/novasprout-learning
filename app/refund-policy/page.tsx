@@ -1,3 +1,4 @@
+import { legalOperator, legalAddress } from "../lib/uk-market";
 import { Mail, Phone } from "lucide-react";
 import Footer from "../components/Footer";
 import SiteHeader from "../components/SiteHeader";
@@ -18,14 +19,15 @@ export default function RefundPolicy() {
         <p className="ns-eyebrow">Refund Policy</p>
         <h1>Simple refund rules and first-session fit guarantee.</h1>
         <p>
-          Effective date: June 20, 2026. NovaSprout Learning is a brand of Karigari
-          Home LLC. This policy explains how refunds, cancellations, and rescheduling
+          NovaSprout Learning is operated by {legalOperator}{legalAddress ? ", " + legalAddress : ""}. This policy explains how refunds, cancellations, and rescheduling
           work for our online tutoring services.
         </p>
       </section>
 
       <section className="policy-content">
         <article>
+          <h2>UK statutory rights</h2>
+          <p>Nothing in this policy limits statutory rights. UK customers purchasing online may have a 14-day cancellation period. Any request for early performance or supply of digital content, and any applicable acknowledgement of loss of cancellation rights, must be agreed separately before supply begins. Contact us to exercise your cancellation rights.</p>
           <h2>Free Demo Class</h2>
           <p>
             The first demo class is free. There is no payment required for the demo,
@@ -80,10 +82,10 @@ export default function RefundPolicy() {
             <Mail aria-hidden="true" size={18} />
             {contactEmail}
           </a>
-          <a className="policy-email" href={contactPhoneHref}>
+          {contactPhone && (<a className="policy-email" href={contactPhoneHref}>
             <Phone aria-hidden="true" size={18} />
             {contactPhone}
-          </a>
+          </a>)}
         </article>
 
         <article>

@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { UK_PRICES, legalOperator, legalAddress } from "./uk-market.ts";
 
 export type CheckoutProductKey = "tutoring_session" | "monthly_subscription" | "ai_lesson" | "ai_subscription";
 
@@ -39,6 +40,7 @@ export async function createCheckoutSession({
   productKey: CheckoutProductKey;
   browserNonce?: string;
 }) {
+  const mode = process.env.STRIPE_UK_PAYMENT_MODE;
   const secretKey = process.env.STRIPE_SECRET_KEY;
   const config = getCheckoutConfig(productKey);
 
@@ -50,6 +52,19 @@ export async function createCheckoutSession({
     throw new Error(`Missing Stripe price ID for ${productKey}`);
   }
 
+  if (mode !== "test" && mode !== "live") throw new Error("UK checkout is disabled");
+  if (mode === "live" && (!process.env.NEXT_PUBLIC_LEGAL_OPERATOR || !legalAddress || process.env.STRIPE_UK_LAUNCH_APPROVED !== "true")) throw new Error("UK launch review required");
+  if (!secretKey.startsWith(mode === "test" ? "sk_test_" : "sk_live_")) throw new Error("Stripe mode mismatch");
+  if (productKey === "monthly_subscription") throw new Error("Monthly human tutoring requires a tailored quote");
+  const stripeGet = async (path: string) => {
+    const response = await fetch(`https://api.stripe.com/v1/${path}`, {headers:{Authorization:`Bearer ${secretKey}`}, cache:"no-store", signal:AbortSignal.timeout(8000)});
+    if (!response.ok) throw new Error("Stripe validation failed");
+    return response.json();
+  };
+  const account = await stripeGet("account");
+  if (!process.env.STRIPE_UK_ACCOUNT_ID || account.id !== process.env.STRIPE_UK_ACCOUNT_ID || account.country !== "GB") throw new Error("UK Stripe account mismatch");
+  const price = await stripeGet(`prices/${encodeURIComponent(config.priceId)}`);
+  if (!price.active || price.currency !== "gbp" || price.unit_amount !== UK_PRICES[productKey] || price.livemode !== (mode === "live") || (config.mode === "subscription" ? price.recurring?.interval !== "month" || price.recurring?.interval_count !== 1 : Boolean(price.recurring))) throw new Error("UK price or billing interval mismatch");
   const isAi = productKey === "ai_lesson" || productKey === "ai_subscription";
   const body = new URLSearchParams({
     mode: config.mode,
@@ -59,7 +74,7 @@ export async function createCheckoutSession({
     "line_items[0][quantity]": "1",
     "metadata[dba_name]": config.dbaName,
     "metadata[product_name]": config.productName,
-    "custom_text[submit][message]": `${config.dbaName} is a brand of Karigari Home LLC.`,
+    "custom_text[submit][message]": `NovaSprout Learning · Operated by ${legalOperator}`,
     allow_promotion_codes: isAi ? "false" : "true"
   });
 

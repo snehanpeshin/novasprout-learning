@@ -1,0 +1,7 @@
+import SiteHeader from "../components/SiteHeader";
+import Footer from "../components/Footer";
+import { contactEmail } from "../site-data";
+export const metadata = { title: "Safeguarding | NovaSprout Learning", robots: { index: false } };
+export default function SafeguardingPage() {
+ return <main className="policy-page ns-site ns-policy-page"><SiteHeader/><section className="policy-hero"><h1>Safeguarding and online learning</h1><p>For learners under 18, parents or guardians should arrange sessions, manage accounts and make purchases.</p></section><section className="policy-content"><article><h2>Safe tutoring arrangements</h2><p>Keep scheduling and communication with the parent or guardian. Do not share private contact information with tutors or other learners. Never share sensitive information in AI prompts. A parent or guardian should be available during online tuition.</p></article><article><h2>Tutor suitability</h2><p>Before UK tutoring for children begins, NovaSprout must confirm tutor qualifications, references, appropriate safeguarding training and eligibility for relevant background checks. This page does not claim that checks have already been completed.</p></article><article><h2>Report a concern</h2><p>Parents, learners and tutors can contact <a href={`mailto:${contactEmail}`}>{contactEmail}</a> about safeguarding. In an emergency, contact local emergency services.</p></article></section><Footer/></main>;
+}

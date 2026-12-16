@@ -1,3 +1,4 @@
+import { legalOperator, legalAddress } from "../lib/uk-market";
 import { Mail } from "lucide-react";
 import Footer from "../components/Footer";
 import SiteHeader from "../components/SiteHeader";
@@ -18,8 +19,7 @@ export default function TermsOfUse() {
         <p className="ns-eyebrow">Terms of Use</p>
         <h1>Clear expectations for tutoring and learning tools.</h1>
         <p>
-          Effective date: October 11, 2026. These terms apply to NovaSprout Learning, a
-          brand of Karigari Home LLC, including its website, tutoring services,
+          These terms apply to NovaSprout Learning, operated by {legalOperator}{legalAddress ? ", " + legalAddress : ""}, including its website, tutoring services,
           educational resources, mobile app, and AI-assisted learning tools.
         </p>
       </section>
@@ -48,13 +48,13 @@ export default function TermsOfUse() {
 
         <article>
           <h2>Website AI Tutor Plans</h2>
-          <p>One personalized AI lesson costs $2.99. Monthly AI Tutor costs $14.99 per month, renews automatically until cancelled, and includes up to 20 lessons in each paid billing period. Unused monthly lessons do not roll over. Cancel through Manage billing; cancellation takes effect at the end of the paid period.</p>
+          <p>One personalized AI lesson costs £2.99. Monthly AI Tutor costs £9.99 per month, renews automatically until cancelled, and includes up to 20 lessons in each paid billing period. Unused monthly lessons do not roll over. Cancel through Manage billing; cancellation takes effect at the end of the paid period.</p>
           <p>Each lesson includes up to 10 guided tutor questions within 24 hours of generation and up to three generated images; precise diagrams may use deterministic rendering. Saved downloads remain on your device. A private access code restores website purchases. Parents or guardians must make purchases for minors. App Store purchases are managed separately through Apple.</p>
           </article><article>
           <h2>User Materials</h2>
           <p>
             You retain ownership of homework, prompts, documents, and other material you submit.
-            You give Karigari Home LLC a limited permission to process that material only as needed
+            You give {legalOperator} a limited permission to process that material only as needed
             to provide, secure, and improve the requested service. Do not submit confidential
             records, another person&apos;s copyrighted work without permission, or sensitive
             personal information that is not necessary for the learning request.
@@ -65,7 +65,7 @@ export default function TermsOfUse() {
           <h2>NovaSprout Content</h2>
           <p>
             The NovaSprout name, logo, website design, original lessons, and original marketing
-            materials are owned by Karigari Home LLC or used with permission. Personal,
+            materials are owned by their rights holders or used with permission. Personal,
             non-commercial study use is allowed. Republishing, selling, scraping, or presenting
             NovaSprout content as another provider&apos;s work requires written permission.
           </p>
